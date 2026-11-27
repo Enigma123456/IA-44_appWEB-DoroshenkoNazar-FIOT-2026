@@ -24,7 +24,7 @@
                     <li><a href="#">Правила подачі</a></li>
                 </ul>
             </nav>
-            <a href="#" class="auth-btn">Вхід / Реєстрація</a>
+            <a href="#" class="auth-btn" id="auth-btn">Вхід / Реєстрація</a>
         </div>
     </header>
 
@@ -110,6 +110,52 @@
             <a href="about.html">Читати опис предметного середовища та бізнес-логіки</a>
         </div>
     </footer>
+
+<!-- Модальне вікно авторизації (Завдання №10) -->
+    <div class="modal-overlay" id="auth-modal" aria-hidden="true">
+        <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" id="close-modal-btn" aria-label="Закрити">&times;</button>
+
+            <div class="modal-tabs">
+                <button type="button" class="tab-btn active" data-tab="login">Вхід</button>
+                <button type="button" class="tab-btn" data-tab="register">Реєстрація</button>
+            </div>
+
+            <h2 id="modal-title" class="modal-heading">Вхід до системи</h2>
+
+            <form id="auth-form" class="modal-form" novalidate>
+                <div class="form-group register-only hidden">
+                    <label for="auth-name">Ім'я та прізвище *</label>
+                    <input type="text" id="auth-name" placeholder="Назар Дорошенко">
+                    <small class="error-msg" id="error-name"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-email">Електронна пошта *</label>
+                    <input type="email" id="auth-email" placeholder="example@kpi.ua" required>
+                    <small class="error-msg" id="error-email"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-password">Пароль *</label>
+                    <input type="password" id="auth-password" placeholder="Мінімум 6 символів (літери та цифри)" required>
+                    <small class="error-msg" id="error-password"></small>
+                </div>
+
+                <div class="form-group register-only hidden">
+                    <label for="auth-confirm">Підтвердження пароля *</label>
+                    <input type="password" id="auth-confirm" placeholder="Повторіть пароль">
+                    <small class="error-msg" id="error-confirm"></small>
+                </div>
+
+                <div class="form-status" id="form-status"></div>
+
+                <button type="submit" class="submit-auth-btn" id="submit-auth-btn">Увійти</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js" defer></script>
 
 </body>
 </html>
